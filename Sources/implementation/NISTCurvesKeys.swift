@@ -1,15 +1,15 @@
 //
-//  secp256k1.swift
+//  NISTCurvesKeys.swift
 //  GigaBitcoin/secp256k1.swift
 //
-//  Modifications Copyright (c) 2020 GigaBitcoin LLC
+//  Modifications Copyright (c) 2021 GigaBitcoin LLC
 //  Distributed under the MIT software license
 //
 //  See the accompanying file LICENSE for information
 //
 //
 //  NOTICE: THIS FILE HAS BEEN MODIFIED BY GigaBitcoin LLC
-//  UNDER COMPLIANCE WITH THE APACHE 2.0 LICENCE FROM THE
+//  UNDER COMPLIANCE WITH THE APACHE 2.0 LICENSE FROM THE
 //  ORIGINAL WORK OF THE COMPANY Apple Inc.
 //
 //  THE FOLLOWING IS THE COPYRIGHT OF THE ORIGINAL DOCUMENT:
@@ -51,4 +51,14 @@ protocol NISTECPublicKey: ECPublicKey {
 protocol NISTECPrivateKey: ECPrivateKey where PublicKey: NISTECPublicKey {
     init <Bytes: ContiguousBytes>(rawRepresentation: Bytes) throws
     var rawRepresentation: Data { get }
+}
+
+extension secp256k1 {
+    @usableFromInline
+    struct CurveDetails {
+        @inlinable
+        static var coordinateByteCount: Int {
+            return 16
+        }
+    }
 }
